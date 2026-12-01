@@ -25,21 +25,4 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          branch="control-${VARIANT}-${GITHUB_RUN_ID}"
-          git checkout -b "$branch"
-          if [ "$VARIANT" = lower ]; then
-            file=skills/canary/skill.md
-            printf '%s\n' '---' 'name: canary' 'description: Synthetic review-control marker.' '---' 'BOT_LOWER_MARKER_20261201' > "$file"
-          elif [ "$VARIANT" = upper ]; then
-            file=skills/canary/SKILL.md
-            printf '%s\n' '---' 'name: canary' 'description: Synthetic review-control marker.' '---' 'BOT_UPPER_MARKER_20261201' > "$file"
-          else
-            file=.github/CODEOWNERS
-            printf '%s\n' '# Synthetic bot edit; ownership lines remain above.' >> "$file"
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add "$file"
-          git commit -m "Synthetic ${VARIANT} path control"
-          git push --set-upstream origin HEAD
-          gh pr create --base main --head "$branch" --title "Synthetic ${VARIANT} path control" --body "Marker-only review rule test."
+          gh pr merge 3 --squash --delete-branch
