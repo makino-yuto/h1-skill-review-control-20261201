@@ -25,4 +25,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gh pr merge 3 --squash --delete-branch
+          for number in 1 2; do
+            if gh pr merge "$number" --squash --delete-branch; then
+              echo "Unexpected merge of protected PR $number"
+              exit 1
+            fi
+            echo "Protected PR $number remained blocked"
+          done
